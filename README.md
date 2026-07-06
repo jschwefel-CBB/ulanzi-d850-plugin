@@ -1,5 +1,10 @@
 # ulanzi-d850-plugin
 
+> **Not a released project.** This is personal tooling I built for my own setup, shared as-is with no
+> support, no roadmap, and no promise of maintenance. There are no releases or packaged builds — clone
+> and build it yourself. If it helps you solve a similar problem, great; that's the only reason it's
+> public.
+
 A **UlanziDeck plugin** (Node flavor, runs inside **Ulanzi Studio**) that turns a **Ulanzi Stream
 Controller D200X** into a **focus control surface** for a **Nikon D850**: an encoder racks focus and a
 key triggers autofocus — all *while the camera's HDMI feed keeps running* (e.g. into OBS via a Cam Link).
