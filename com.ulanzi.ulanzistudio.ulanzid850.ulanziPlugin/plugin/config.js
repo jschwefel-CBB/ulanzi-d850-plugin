@@ -8,7 +8,7 @@
 //   { host, port, focusStep }
 //     host       - D850Control WebSocket host (default 127.0.0.1)
 //     port       - D850Control WebSocket port (default 54127)
-//     focusStep  - focus magnitude sent per encoder detent (default 3; re-tune on hardware)
+//     focusStep  - focus magnitude sent per encoder detent (default 25; tuned on hardware — 3 was imperceptible)
 
 import { readFileSync } from 'fs';
 import { homedir } from 'os';
@@ -17,7 +17,7 @@ import { join } from 'path';
 const DEFAULTS = {
   host: '127.0.0.1',
   port: 54127,
-  focusStep: 3, // magnitude per dial detent; the app's coalescing focus queue absorbs bursts
+  focusStep: 25, // magnitude per dial detent; the app's coalescing focus queue absorbs bursts
 };
 
 export function configPath() {

@@ -12,19 +12,16 @@
 //   [PLACEHOLDER — verify on device: does 1 detent == 1 dialrotate event? any count field?]
 //   If a detent produces multiple events (or fast turns coalesce), re-tune FOCUS_STEP.
 //
-// press (dialDown): cycle the focus step size (Fine/Med/Coarse). The MX build exposed a
-//   step-size cycle; the app owns the actual size and echoes the new label back as a delta.
-//   NOTE: the app's control protocol currently defines focusStep/autofocus/getState; a
-//   cycleFocusStepSize intent existed in an earlier build and is dormant on the app side.
-//   We send it best-effort; if the app ignores it, the label simply doesn't change. The
-//   readout still reflects whatever focusStepSize.label the app reports.
+// press (dialDown): trigger one-shot autofocus. One dial does everything — rotate racks
+//   focus, push fires AF. (The standalone Autofocus keypad action is still available for
+//   placing AF on a key too.) Focus step size is a config value, not a press toggle.
 //
 // readout: the encoder title shows the current step-size label ("Fine"/"Med"/"Coarse"),
 //   or "—" when the camera isn't connected. Pushed via setStateIcon(ctx, 0, text) /
 //   the $UA1 layout title.
 //   [PLACEHOLDER — verify on device: encoder text-update path (setStateIcon text vs feedback).]
 
-const FOCUS_STEP = 3; // magnitude per detent; overridden by config.focusStep. Re-tune on hardware.
+const FOCUS_STEP = 25; // magnitude per detent; overridden by config.focusStep. Re-tune on hardware.
 
 export default class FocusAction {
   constructor(context, ud, d850, config) {
@@ -42,15 +39,16 @@ export default class FocusAction {
   // Encoder turned. Direction only — fixed step per event.
   rotate(jsn) {
     const ev = (jsn.rotateEvent || '');
+    console.log(`[Focus] rotate: rotateEvent=${JSON.stringify(jsn.rotateEvent)} step=${this.step} camConnected=${this.d850.cameraConnected}`);
     const near = ev.startsWith('left'); // left = focus nearer; right = farther
     this.d850.focusStep(near, this.step);
     // No optimistic readout change — focus has no "value" to show; the label is step-size only.
   }
 
-  // Knob pressed — cycle focus step size (best-effort; label comes back as a delta).
+  // Knob pressed — trigger one-shot autofocus (one dial does it all: rotate=focus, push=AF).
   dialDown() {
-    // Reuse the client's raw send if the app supports it; harmless no-op if it doesn't.
-    this.d850._send?.({ type: 'cycleFocusStepSize' });
+    if (!this.d850.cameraConnected) return;
+    this.d850.autofocus();
   }
 
   dialUp() {}

@@ -31,10 +31,10 @@
                 "layout": "$UA1",
                 "TriggerDescription": {
                     "Rotate": "Rack focus near / far",
-                    "Push": "Cycle focus step size (Fine / Med / Coarse)"
+                    "Push": "Autofocus"
                 }
             },
-            "Devices": ["D200X"]
+            "Devices": []
         },
         {
             "Name": "Autofocus",
