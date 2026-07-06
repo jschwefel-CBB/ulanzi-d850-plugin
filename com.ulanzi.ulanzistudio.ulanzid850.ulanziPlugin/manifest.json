@@ -1,0 +1,55 @@
+{
+    "Author": "Jason Schwefel",
+    "Name": "D850 Focus",
+    "Description": "Rack a Nikon D850's focus from a Ulanzi encoder and trigger autofocus from a key, while the camera's HDMI feed keeps running (e.g. into OBS via a Cam Link). Talks to the companion macOS app D850Control over a local WebSocket; run that app first.",
+    "Icon": "assets/icons/pluginIcon.png",
+    "Category": "D850 Focus",
+    "CategoryIcon": "assets/icons/category.png",
+    "CodePath": "dist/app.js",
+    "Type": "JavaScript",
+    "Inspect": "--inspect=127.0.0.1:9232",
+    "PrivateAPI": true,
+    "UUID": "com.ulanzi.ulanzistudio.ulanzid850",
+    "OS": [
+        { "Platform": "mac", "MinimumVersion": "12.0" }
+    ],
+    "Software": { "MinVersion": "2.1.4" },
+    "Actions": [
+        {
+            "Name": "Focus",
+            "Icon": "assets/actions/focus.svg",
+            "state": 0,
+            "States": [
+                { "Name": "Gain", "Image": "assets/actions/focus_gain.png" }
+            ],
+            "Tooltip": "Rack focus near/far; press to cycle focus step size",
+            "UUID": "com.ulanzi.ulanzistudio.ulanzid850.focus",
+            "SupportedInMultiActions": false,
+            "DisableAutomaticStates": true,
+            "Controllers": ["Encoder"],
+            "Encoder": {
+                "layout": "$UA1",
+                "TriggerDescription": {
+                    "Rotate": "Rack focus near / far",
+                    "Push": "Cycle focus step size (Fine / Med / Coarse)"
+                }
+            },
+            "Devices": ["D200X"]
+        },
+        {
+            "Name": "Autofocus",
+            "Icon": "assets/actions/af.svg",
+            "state": 0,
+            "States": [
+                { "Name": "Idle",   "Image": "assets/actions/af_idle.png" },
+                { "Name": "Active", "Image": "assets/actions/af_active.png" }
+            ],
+            "Tooltip": "Trigger one-shot autofocus",
+            "UUID": "com.ulanzi.ulanzistudio.ulanzid850.autofocus",
+            "SupportedInMultiActions": true,
+            "DisableAutomaticStates": true,
+            "Controllers": ["Keypad"],
+            "Devices": []
+        }
+    ]
+}

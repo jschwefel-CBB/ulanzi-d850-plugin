@@ -1,0 +1,6 @@
+{
+  "_comment": "Copy to ~/.config/ulanzi-d850/config.json. All keys optional. No secrets: the D850Control app's WebSocket binds 127.0.0.1 and needs no auth.",
+  "host": "127.0.0.1",
+  "port": 54127,
+  "focusStep": 3
+}

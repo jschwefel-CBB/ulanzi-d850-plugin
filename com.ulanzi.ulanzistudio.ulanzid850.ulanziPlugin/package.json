@@ -1,0 +1,24 @@
+{
+  "name": "ulanzi-d850",
+  "version": "0.1.0",
+  "description": "Rack a Nikon D850's focus + trigger AF from a Ulanzi D200X (JS port of the MX D850 focus plugin)",
+  "type": "module",
+  "scripts": {
+    "start": "node plugin/app.js",
+    "gen:faces": "node scripts/gen-key-faces.mjs",
+    "build": "npm run gen:faces && webpack --config webpack.config.js"
+  },
+  "author": "Jason Schwefel",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.9",
+    "@babel/preset-env": "^7.24.8",
+    "babel-loader": "^9.1.3",
+    "terser-webpack-plugin": "^5.3.10",
+    "webpack": "^5.94.0",
+    "webpack-cli": "^5.1.4"
+  }
+}

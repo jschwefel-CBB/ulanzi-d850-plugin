@@ -1,0 +1,11 @@
+{
+  "_comment": "SOT for gen-key-faces.mjs. Each entry = one manifest State image generated as a 196x196 PNG key face (rounded key + centered glyph). 'glyph' = an SVG basename in assets/actions/. 'bg'/'fg' = palette names (see plugin/render.js PALETTE). Idle = house-style slate 'bg' + function-color glyph. Active = function color floods + dark 'ink' glyph. The Focus encoder shows a text label (not a flooded tile) but still needs a static state image for its picker/slot: focus_gain = slate key + cyan focus glyph. Regenerate: npm run gen:faces",
+  "canvas": 196,
+  "glyphPct": 58,
+  "keyRadiusPct": 14,
+  "faces": [
+    { "action": "autofocus", "out": "af_idle",   "glyph": "af",    "bg": "bg",   "fg": "cyan" },
+    { "action": "autofocus", "out": "af_active", "glyph": "af",    "bg": "cyan", "fg": "ink" },
+    { "action": "focus",     "out": "focus_gain","glyph": "focus", "bg": "bg",   "fg": "cyan" }
+  ]
+}
