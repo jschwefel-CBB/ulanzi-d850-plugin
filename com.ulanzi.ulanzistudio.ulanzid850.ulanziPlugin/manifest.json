@@ -1,4 +1,5 @@
 {
+    "Version": "1.0.0",
     "Author": "Jason Schwefel",
     "Name": "D850 Focus",
     "Description": "Rack a Nikon D850's focus from a Ulanzi encoder and trigger autofocus from a key, while the camera's HDMI feed keeps running (e.g. into OBS via a Cam Link). Talks to the companion macOS app D850Control over a local WebSocket; run that app first.",

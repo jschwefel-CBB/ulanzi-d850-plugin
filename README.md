@@ -1,5 +1,7 @@
 # ulanzi-d850-plugin
 
+[![Available on Ulanzi Community Store](https://raw.githubusercontent.com/narlei/ulanzicommunitystore/main/docs/badges/ulanzi-community-store.svg)](https://ulanzicommunitystore.narlei.com)
+
 > **Not a released project.** This is personal tooling I built for my own setup, shared as-is with no
 > support, no roadmap, and no promise of maintenance. There are no releases or packaged builds — clone
 > and build it yourself. If it helps you solve a similar problem, great; that's the only reason it's
